@@ -1,10 +1,26 @@
-# Runreviq — local prototype
+# Runreviq
 
-Find applicable fictional operational guidance and question-matching source passages, before adding AI generation.
+**Find the runbook passage that applies, and only show it to someone authorized to see it.**
+
+Runreviq is a local prototype for fictional operational guidance. It checks the requester’s role, service, environment, and version before surfacing matching source passages. It does not generate answers.
 
 The Java backend migration is in `backend/`. It implements the deterministic selector, Google OIDC/demo authentication, restricted JDBC evidence reads and passage search, private drafts, independent review, publication and withdrawal. These adapters require explicit enablement.
 
 The working product still runs on Python. Java HTTP quality evaluation is available; the realistic development suite still fails its strict relevance gate. An opt-in Java focused candidate improves development-set precision; reviewed-v5 remains the default. An isolated Java frontend rehearsal is available; the live runtime cutover remains pending; Python offline benchmarks stay in place. See the [migration stages](docs/java-migration.md).
+
+## Run the first demonstration
+
+After completing [Python setup](SETUP.md), run from the repository root:
+
+```sh
+./uv-local sync --frozen
+.venv/bin/python -m runreviq.selector --role platform --version 2.4.0 --environment production --key-rotation true
+.venv/bin/python -m runreviq.selector --role platform --version 2.5.0 --environment production --key-rotation true
+.venv/bin/python -m runreviq.selector --role intern --version 2.4.0 --environment production --key-rotation true
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Expected outcomes: two compatible applicable documents; an unresolved conflict with no recommendation; insufficient authorized evidence.
 
 ## Documentation
 
@@ -28,20 +44,6 @@ The working product still runs on Python. Java HTTP quality evaluation is availa
 - [Runbook authoring template](docs/runbook-template.md)
 - [Tests, CI, and troubleshooting](docs/testing.md)
 - [Contribution safeguards](AGENTS.md)
-
-## Run the first demonstration
-
-After completing [Python setup](SETUP.md), run from the repository root:
-
-```sh
-./uv-local sync --frozen
-.venv/bin/python -m runreviq.selector --role platform --version 2.4.0 --environment production --key-rotation true
-.venv/bin/python -m runreviq.selector --role platform --version 2.5.0 --environment production --key-rotation true
-.venv/bin/python -m runreviq.selector --role intern --version 2.4.0 --environment production --key-rotation true
-.venv/bin/python -m unittest discover -s tests -v
-```
-
-Expected outcomes: two compatible applicable documents; an unresolved conflict with no recommendation; insufficient authorized evidence.
 
 ## Data and rules
 
